@@ -2,13 +2,17 @@
 url: https://raw.githubusercontent.com/dsherret/ts-morph/latest/docs/setup/adding-source-files.md
 title: "Adding Source Files"
 description: ""
-access_date: 2026-08-03T19:45:57.072Z
-current_date: 2026-08-03T19:45:57.072Z
+access_date: 2026-12-18T16:44:19.779Z
+current_date: 2026-12-18T16:44:19.779Z
 ---
 
 ## Adding Source Files
 
 You will need to populate the `project` object with source files.
+
+Relative file paths and glob patterns in the examples below are based on the current working directory of the project's [file system](file-system).
+This defaults to the process's current working directory, or `/` when using the in-memory file system. You can inspect it with
+`project.getFileSystem().getCurrentDirectory()`. Specifying `tsConfigFilePath` does not change this base for subsequent calls that add source files.
 
 ### By a _tsconfig.json_
 
