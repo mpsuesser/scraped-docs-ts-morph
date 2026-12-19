@@ -2,8 +2,8 @@
 url: https://raw.githubusercontent.com/dsherret/ts-morph/latest/docs/setup/index.md
 title: "Instantiating"
 description: ""
-access_date: 2026-08-03T19:45:57.072Z
-current_date: 2026-08-03T19:45:57.072Z
+access_date: 2026-12-19T21:02:36.276Z
+current_date: 2026-12-19T21:02:36.276Z
 ---
 
 ## Instantiating
@@ -53,6 +53,8 @@ const project = new Project({
 
 Custom module resolution can be specified by providing a resolution host factory function. This also supports providing custom type reference directive resolution.
 
+Create a `ts.ModuleResolutionCache` once inside the factory and pass it to `ts.resolveModuleName` so TypeScript reuses cached resolution results and `package.json` lookups instead of repeatedly hitting the file system on every call.
+
 For example:
 
 ```ts
@@ -61,18 +63,36 @@ import { Project, ts } from "ts-morph";
 // this is deno style module resolution (ex. `import { MyClass } from "./MyClass.ts"`)
 const project = new Project({
   resolutionHost: (moduleResolutionHost, getCompilerOptions) => {
+    const cache = ts.createModuleResolutionCache(
+      moduleResolutionHost.getCurrentDirectory?.() ?? "",
+      fileName => fileName,
+      getCompilerOptions(),
+    );
+
     return {
-      resolveModuleNames: (moduleNames, containingFile) => {
-        const compilerOptions = getCompilerOptions();
-        const resolvedModules: ts.ResolvedModule[] = [];
+      resolveModuleNames: (moduleNames, containingFile, _reusedNames, redirectedReference, options, containingSourceFile) => {
+        cache.update(options);
+        const resolvedModules: (ts.ResolvedModule | undefined)[] = [];
 
         for (const moduleName of moduleNames.map(removeTsExtension)) {
-          const result = ts.resolveModuleName(moduleName, containingFile, compilerOptions, moduleResolutionHost);
-          if (result.resolvedModule)
-            resolvedModules.push(result.resolvedModule);
+          const result = ts.resolveModuleName(
+            moduleName,
+            containingFile,
+            options,
+            moduleResolutionHost,
+            cache,
+            redirectedReference,
+            containingSourceFile?.impliedNodeFormat,
+          );
+          resolvedModules.push(result.resolvedModule);
         }
 
         return resolvedModules;
+      },
+      getResolvedModuleWithFailedLookupLocationsFromCache: (moduleName, containingFile, mode) => {
+        const normalizedName = removeTsExtension(moduleName);
+        return ts.resolveModuleNameFromCache(normalizedName, containingFile, cache, mode)
+          ?? ts.resolveModuleNameFromCache(normalizedName, containingFile, cache);
       },
     };
 
@@ -84,6 +104,8 @@ const project = new Project({
   },
 });
 ```
+
+_Note:_ If you add, move, or delete files after resolving modules, keep a reference to the cache and call `cache.clear()` so TypeScript re-resolves affected imports.
 
 ### `libFolderPath`
 

@@ -2,8 +2,8 @@
 url: https://raw.githubusercontent.com/dsherret/ts-morph/latest/docs/navigation/type-checker.md
 title: "Type Checker"
 description: ""
-access_date: 2026-08-03T19:45:57.072Z
-current_date: 2026-08-03T19:45:57.072Z
+access_date: 2026-12-19T21:02:36.276Z
+current_date: 2026-12-19T21:02:36.276Z
 ---
 
 ## Type Checker
@@ -26,7 +26,7 @@ const tsTypeChecker = typeChecker.compilerObject;
 
 ### Use
 
-Generally you won't need to use the type checker because most of the functionality is exposed as methods on other objects.
+Generally you won't need to use the type checker because most of the functionality is exposed as methods on other objects. For example, calling `node.getType()` or `functionDeclaration.getReturnType()` delegates to the type checker under the hood (see [getType() vs getTypeNode()](../details/types#gettype-vs-gettypenode) for how these compare with AST-only methods like `.getTypeNode()`).
 
 ### Signature Resolution
 

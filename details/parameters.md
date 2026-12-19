@@ -2,8 +2,8 @@
 url: https://raw.githubusercontent.com/dsherret/ts-morph/latest/docs/details/parameters.md
 title: "Parameters"
 description: ""
-access_date: 2026-08-03T19:45:57.072Z
-current_date: 2026-08-03T19:45:57.072Z
+access_date: 2026-12-19T21:02:36.276Z
+current_date: 2026-12-19T21:02:36.276Z
 ---
 
 ## Parameters
@@ -66,3 +66,60 @@ A parameter can be optional if it is marked so with a question mark, is a rest p
 ```ts
 const isOptional = parameter.isOptional(); // returns: boolean
 ```
+
+### Type
+
+Get the resolved semantic type or the explicit type annotation node:
+
+```ts
+const type = parameter.getType(); // semantic Type (includes inferred types)
+const typeNode = parameter.getTypeNode(); // explicit TypeNode | undefined
+```
+
+Set or remove the type annotation:
+
+```ts
+parameter.setType("string");
+parameter.removeType();
+```
+
+See [getType() vs getTypeNode()](types#gettype-vs-gettypenode) for details on the difference between `.getType()` and `.getTypeNode()`.
+
+### Destructuring
+
+Create destructured parameters by passing an object or array binding pattern string as `name`:
+
+```ts
+import { Writers } from "ts-morph";
+
+functionDeclaration.addParameter({
+  name: "{ a, b = 5 }",
+  type: Writers.objectType({
+    properties: [
+      { name: "a", type: "string" },
+      { name: "b", hasQuestionToken: true, type: "number" },
+    ],
+  }),
+});
+
+functionDeclaration.addParameter({
+  name: "[first, second]",
+  type: "[number, number]",
+});
+```
+
+Inspect a destructured parameter via `.getNameNode()` using `Node.isObjectBindingPattern` or `Node.isArrayBindingPattern`:
+
+```ts
+import { Node } from "ts-morph";
+
+const nameNode = parameter.getNameNode();
+
+if (Node.isObjectBindingPattern(nameNode)) {
+  const elements = nameNode.getElements(); // returns: BindingElement[]
+} else if (Node.isArrayBindingPattern(nameNode)) {
+  const elements = nameNode.getElements(); // returns: (BindingElement | OmittedExpression)[]
+}
+```
+
+See [Binding Patterns](binding-patterns) for full details on inspecting and modifying `ObjectBindingPattern`, `ArrayBindingPattern`, and `BindingElement` nodes.

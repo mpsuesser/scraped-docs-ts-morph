@@ -2,8 +2,8 @@
 url: https://raw.githubusercontent.com/dsherret/ts-morph/latest/docs/details/functions.md
 title: "Functions"
 description: ""
-access_date: 2026-08-03T19:45:57.072Z
-current_date: 2026-08-03T19:45:57.072Z
+access_date: 2026-12-19T21:02:36.276Z
+current_date: 2026-12-19T21:02:36.276Z
 ---
 
 ## Function Declarations
@@ -47,6 +47,24 @@ Call `.remove()`:
 ```ts
 functionDeclaration.remove();
 ```
+
+### Return type
+
+Get the resolved return type or the explicit return type annotation node:
+
+```ts
+const returnType = functionDeclaration.getReturnType(); // semantic Type (includes inferred return types)
+const returnTypeNode = functionDeclaration.getReturnTypeNode(); // explicit TypeNode | undefined
+```
+
+Set or remove the return type annotation:
+
+```ts
+functionDeclaration.setReturnType("string");
+functionDeclaration.removeReturnType();
+```
+
+See [getType() vs getTypeNode()](types#gettype-vs-gettypenode) for details on the difference between `.getReturnType()` and `.getReturnTypeNode()`.
 
 ### Overloads
 
