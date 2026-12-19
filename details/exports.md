@@ -2,8 +2,8 @@
 url: https://raw.githubusercontent.com/dsherret/ts-morph/latest/docs/details/exports.md
 title: "Export"
 description: ""
-access_date: 2026-08-03T19:45:57.072Z
-current_date: 2026-08-03T19:45:57.072Z
+access_date: 2026-12-19T20:15:20.998Z
+current_date: 2026-12-19T20:15:20.998Z
 ---
 
 ## Export
@@ -202,7 +202,9 @@ export * from "./other-file";
 Get the named exports from an export declaration:
 
 ```ts
-const namedExports = exportDeclaration.getNamedExports();
+const namedExports = exportDeclaration.getNamedExports(); // returns: ExportSpecifier[]
+const namedExport = exportDeclaration.getNamedExport("MyClass"); // returns: ExportSpecifier | undefined
+const aliasedExport = exportDeclaration.getNamedExport(n => n.getAliasNode()?.getText() === "MyAlias");
 ```
 
 Adding or inserting named exports can be done via the `addNamedExport`, `addNamedExports`, `insertNamedExport`, or `insertNamedExports` methods.

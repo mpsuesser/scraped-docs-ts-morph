@@ -2,8 +2,8 @@
 url: https://raw.githubusercontent.com/dsherret/ts-morph/latest/docs/details/source-files.md
 title: "Source Files"
 description: ""
-access_date: 2026-08-03T19:45:57.072Z
-current_date: 2026-08-03T19:45:57.072Z
+access_date: 2026-12-19T20:15:20.998Z
+current_date: 2026-12-19T20:15:20.998Z
 ---
 
 ## Source Files
@@ -35,6 +35,12 @@ Check if it was discovered from an external module:
 
 ```ts
 sourceFile.isFromExternalLibrary();
+```
+
+Check if it's a default library:
+
+```ts
+sourceFile.isFromDefaultLibrary();
 ```
 
 Check if it's a descendant of a `node_modules` directory:

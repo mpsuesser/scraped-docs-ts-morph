@@ -2,8 +2,8 @@
 url: https://raw.githubusercontent.com/dsherret/ts-morph/latest/docs/details/identifiers.md
 title: "Identifiers"
 description: ""
-access_date: 2026-08-03T19:45:57.072Z
-current_date: 2026-08-03T19:45:57.072Z
+access_date: 2026-12-19T20:15:20.998Z
+current_date: 2026-12-19T20:15:20.998Z
 ---
 
 ## Identifiers
@@ -64,6 +64,13 @@ Or just get the nodes:
 
 ```ts
 const nodes = identifier.getDefinitionNodes();
+```
+
+Or get the first definition node matching a specific syntax kind:
+
+```ts
+const classDec = identifier.getDefinitionNodeByKind(SyntaxKind.ClassDeclaration);
+const classDecOrThrow = identifier.getDefinitionNodeByKindOrThrow(SyntaxKind.ClassDeclaration);
 ```
 
 ### Get Implementations

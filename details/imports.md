@@ -2,8 +2,8 @@
 url: https://raw.githubusercontent.com/dsherret/ts-morph/latest/docs/details/imports.md
 title: "Imports"
 description: ""
-access_date: 2026-08-03T19:45:57.072Z
-current_date: 2026-08-03T19:45:57.072Z
+access_date: 2026-12-19T20:15:20.998Z
+current_date: 2026-12-19T20:15:20.998Z
 ---
 
 ## Imports
@@ -138,10 +138,12 @@ importDeclaration.removeNamespaceImport();
 
 ### Named imports
 
-Getting a named import:
+Getting named imports:
 
 ```ts
-const namedImports = importDeclaration.getNamedImports(); // returns: ImportSpecifier
+const namedImports = importDeclaration.getNamedImports(); // returns: ImportSpecifier[]
+const namedImport = importDeclaration.getNamedImport("MyClass"); // returns: ImportSpecifier | undefined
+const aliasedImport = importDeclaration.getNamedImport(n => n.getAliasNode()?.getText() === "MyAlias");
 ```
 
 Adding or inserting named imports can be done via the `addNamedImport`, `addNamedImports`, `insertNamedImport`, or `insertNamedImports` methods.

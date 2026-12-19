@@ -2,8 +2,8 @@
 url: https://raw.githubusercontent.com/dsherret/ts-morph/latest/docs/utilities.md
 title: "Utilities"
 description: ""
-access_date: 2026-08-03T19:45:57.072Z
-current_date: 2026-08-03T19:45:57.072Z
+access_date: 2026-12-19T20:15:20.998Z
+current_date: 2026-12-19T20:15:20.998Z
 ---
 
 ## Utilities
@@ -52,8 +52,14 @@ import { printNode, ts } from "ts-morph";
 
 // get a compiler node from somewhere
 const compilerNode: ts.Node = ...;
-// optionally provide a source file and there is some printing options on this
-const functionText = printNode(compilerNode);
+// optionally provide a source file and printing options (including TypeScript PrintHandlers)
+const functionText = printNode(compilerNode, {
+  handlers: {
+    substituteNode(hint, node) {
+      return node;
+    },
+  },
+});
 
 console.log(functionText);
 ```

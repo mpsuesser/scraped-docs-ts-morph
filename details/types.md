@@ -2,8 +2,8 @@
 url: https://raw.githubusercontent.com/dsherret/ts-morph/latest/docs/details/types.md
 title: "Types"
 description: ""
-access_date: 2026-08-03T19:45:57.072Z
-current_date: 2026-08-03T19:45:57.072Z
+access_date: 2026-12-19T20:15:20.998Z
+current_date: 2026-12-19T20:15:20.998Z
 ---
 
 ## Types
@@ -143,12 +143,14 @@ const constructSignatures = type.getConstructSignatures();
 
 ### Index types
 
-Get either the string index type (ex. for `{ [index: string]: Date; }` it would be `Date`)
-or the number index type (ex. for `{ [index: number]: object; }` it would be `object`):
+Get the string index type (ex. for `{ [index: string]: Date; }` it would be `Date`),
+the number index type (ex. for `{ [index: number]: object; }` it would be `object`),
+or the symbol index type (ex. for `{ [index: symbol]: boolean; }` it would be `boolean`):
 
 ```ts
 const stringIndexType = type.getStringIndexType();
 const numberIndexType = type.getNumberIndexType();
+const symbolIndexType = type.getSymbolIndexType();
 ```
 
 ### Tuple element types
@@ -217,6 +219,7 @@ type.isAny();
 type.isArray();
 type.isBoolean();
 type.isBooleanLiteral();
+type.isCallable();
 type.isClass();
 type.isClassOrInterface();
 type.isEnum();
