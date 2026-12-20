@@ -2,8 +2,8 @@
 url: https://raw.githubusercontent.com/dsherret/ts-morph/latest/docs/details/types.md
 title: "Types"
 description: ""
-access_date: 2026-12-19T21:02:36.276Z
-current_date: 2026-12-19T21:02:36.276Z
+access_date: 2026-12-20T17:43:05.854Z
+current_date: 2026-12-20T17:43:05.854Z
 ---
 
 ## Types
@@ -169,6 +169,12 @@ or the symbol index type (ex. for `{ [index: symbol]: boolean; }` it would be `b
 const stringIndexType = type.getStringIndexType();
 const numberIndexType = type.getNumberIndexType();
 const symbolIndexType = type.getSymbolIndexType();
+```
+
+Or get the string or number index type by `IndexKind`:
+
+```ts
+const indexType = type.getIndexTypeOfType(IndexKind.String);
 ```
 
 ### Tuple element types

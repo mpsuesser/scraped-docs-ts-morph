@@ -2,8 +2,8 @@
 url: https://raw.githubusercontent.com/dsherret/ts-morph/latest/docs/navigation/index.md
 title: "Navigating the AST"
 description: ""
-access_date: 2026-12-19T21:02:36.276Z
-current_date: 2026-12-19T21:02:36.276Z
+access_date: 2026-12-20T17:43:05.854Z
+current_date: 2026-12-20T17:43:05.854Z
 ---
 
 ## Navigating the AST
@@ -98,3 +98,30 @@ const result = node.forEachDescendant((node, traversal) => {
   return undefined;
 });
 ```
+
+### Traversal Order
+
+By default, descendant traversal methods (`forEachDescendant`, `forEachDescendantAsArray`, `getDescendants`, and `getDescendantsOfKind`) traverse the tree in pre-order (`TreeOrder.Pre`), visiting each node before its descendants.
+
+Pass `TreeOrder.Post` to traverse in post-order, visiting each node's descendants before the node itself. This is useful when modifying or removing nested nodes during traversal, because child nodes are processed before an ancestor manipulation can forget them:
+
+```ts
+import { Node, SyntaxKind, TreeOrder } from "ts-morph";
+
+// visit nested call expressions from innermost to outermost
+node.forEachDescendant(TreeOrder.Post, descendant => {
+  if (Node.isCallExpression(descendant))
+    descendant.replaceWithText(`wrapped(${descendant.getText()})`);
+});
+
+// also supported on getDescendantsOfKind, getDescendants, and forEachDescendantAsArray
+const classes = sourceFile.getDescendantsOfKind(SyntaxKind.ClassDeclaration, TreeOrder.Post);
+for (const classDec of classes)
+  classDec.remove();
+```
+
+In post-order `forEachDescendant`:
+
+- `traversal.stop()` stops traversal immediately.
+- `traversal.up()` skips remaining siblings and their descendants and continues to the parent node.
+- `traversal.skip()` has no effect because the current node's descendants have already been visited.
