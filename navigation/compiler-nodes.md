@@ -2,8 +2,8 @@
 url: https://raw.githubusercontent.com/dsherret/ts-morph/latest/docs/navigation/compiler-nodes.md
 title: "Underlying Compiler Nodes"
 description: ""
-access_date: 2026-08-03T19:45:57.072Z
-current_date: 2026-08-03T19:45:57.072Z
+access_date: 2026-12-21T00:02:20.933Z
+current_date: 2026-12-21T00:02:20.933Z
 ---
 
 ## Underlying Compiler Nodes
@@ -32,6 +32,17 @@ const typeParameters = classDeclaration.getNodeProperty("typeParameters"); // re
 ```
 
 ...and then please open an issue so that I can implement something I forgot to implement.
+
+## Getting a Wrapped Node Within a Project
+
+If you have a `ts.Node` that belongs to a `SourceFile` in an existing `Project` (for example, returned from `project.getTypeChecker().compilerObject` or `project.getProgram().compilerObject`), use `project.getNodeFromCompilerNode`:
+
+```ts
+const compilerClassNode = classDeclaration.compilerNode;
+const wrapped = project.getNodeFromCompilerNode(compilerClassNode);
+```
+
+Unlike `createWrappedNode`, the returned node shares the project's context and supports the type checker, language service, and AST manipulations. An error is thrown if the compiler node is out of date (for example, after a manipulation), synthesized, or does not belong to the project.
 
 ## Navigating Existing Compiler Nodes
 
