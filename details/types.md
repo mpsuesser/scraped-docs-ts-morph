@@ -2,8 +2,8 @@
 url: https://raw.githubusercontent.com/dsherret/ts-morph/latest/docs/details/types.md
 title: "Types"
 description: ""
-access_date: 2026-12-20T17:43:05.854Z
-current_date: 2026-12-20T17:43:05.854Z
+access_date: 2026-12-21T02:53:20.719Z
+current_date: 2026-12-21T02:53:20.719Z
 ---
 
 ## Types
@@ -113,6 +113,7 @@ const intersectionTypes = type.getIntersectionTypes();
 
 ```ts
 const unionTypes = type.getUnionTypes();
+const discriminantProperties = type.getDiscriminantProperties();
 ```
 
 ### Properties

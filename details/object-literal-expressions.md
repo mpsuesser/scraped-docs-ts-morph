@@ -2,8 +2,8 @@
 url: https://raw.githubusercontent.com/dsherret/ts-morph/latest/docs/details/object-literal-expressions.md
 title: "Object Literal Expressions"
 description: ""
-access_date: 2026-08-03T19:45:57.072Z
-current_date: 2026-08-03T19:45:57.072Z
+access_date: 2026-12-21T02:53:20.719Z
+current_date: 2026-12-21T02:53:20.719Z
 ---
 
 ## Object Literal Expressions
@@ -51,6 +51,18 @@ Add a property assignment via the `insertPropertyAssignment`, `insertPropertyAss
 const propertyAssignment = objectLiteralExpression.addPropertyAssignment({
   name: "propertyAssignment",
   initializer: "5",
+});
+```
+
+Use `.getOrder()` on an existing property (or comment element from `getPropertiesWithComments()`) to get its 0-based insertion index without counting commas:
+
+```ts
+const existingProp = objectLiteralExpression.getPropertyOrThrow("propertyAssignment");
+
+// insert before `existingProp` (use `existingProp.getOrder() + 1` to insert after)
+objectLiteralExpression.insertPropertyAssignment(existingProp.getOrder(), {
+  name: "otherProperty",
+  initializer: "10",
 });
 ```
 
