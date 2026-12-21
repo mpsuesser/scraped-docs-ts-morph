@@ -2,8 +2,8 @@
 url: https://raw.githubusercontent.com/dsherret/ts-morph/latest/docs/details/index.md
 title: "Details"
 description: ""
-access_date: 2026-12-19T21:02:36.276Z
-current_date: 2026-12-19T21:02:36.276Z
+access_date: 2026-12-21T01:14:52.934Z
+current_date: 2026-12-21T01:14:52.934Z
 ---
 
 ## Details
@@ -39,6 +39,7 @@ Common:
 
 - [Expressions](expressions)
 - [Object Literal Expressions](object-literal-expressions)
+- [JSX / TSX](jsx)
 - [Identifiers](identifiers)
 - [Binding Patterns (Destructuring)](binding-patterns)
 - [Ambient](ambient)

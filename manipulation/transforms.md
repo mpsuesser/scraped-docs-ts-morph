@@ -2,8 +2,8 @@
 url: https://raw.githubusercontent.com/dsherret/ts-morph/latest/docs/manipulation/transforms.md
 title: "Transforms"
 description: ""
-access_date: 2026-12-21T00:02:20.933Z
-current_date: 2026-12-21T00:02:20.933Z
+access_date: 2026-12-21T01:14:52.934Z
+current_date: 2026-12-21T01:14:52.934Z
 ---
 
 ## Transforms
@@ -73,7 +73,6 @@ sourceFile.transform(traversal => {
   if (ts.isFunctionDeclaration(node)) {
     return traversal.factory.updateFunctionDeclaration(
       node,
-      [],
       [],
       undefined,
       traversal.factory.createIdentifier("newName"),
@@ -201,7 +200,7 @@ sourceFile.transform([myPluginTransformer]);
 
 ### Accessing the transformation context
 
-In the callback form of `transform(...)`, `traversal.context` exposes the underlying `ts.TransformationContext` (for example, to read `traversal.context.getCompilerOptions()`, hoist declarations with `startLexicalEnvironment()` / `hoistVariableDeclaration()` / `endLexicalEnvironment()`, or delegate to helpers expecting a `ts.TransformationContext`):
+In the callback form of `transform(...)`, `traversal.context` exposes the underlying `ts.TransformationContext` (for example, to read `traversal.context.getCompilerOptions()`, hoist declarations with `startLexicalEnvironment()` / `hoistVariableDeclaration()` / `endLexicalEnvironment()`, register `onSubstituteNode` / `onEmitNode` hooks, or delegate to helpers expecting a `ts.TransformationContext`):
 
 ```ts
 import { Project, ts } from "ts-morph";
